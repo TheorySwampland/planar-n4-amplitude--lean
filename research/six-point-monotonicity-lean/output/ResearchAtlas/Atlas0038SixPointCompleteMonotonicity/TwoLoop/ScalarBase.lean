@@ -1,4 +1,9 @@
-import ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Basic
+import ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.Polylog
+import ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.Sign
+import Mathlib.MeasureTheory.Group.Arithmetic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # The negative real branch and the cancellation in the normalization
 
@@ -10,8 +15,38 @@ noncomputable section
 
 namespace ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop
 
-open Set Filter Real
-open scoped ContDiff Topology
+open Set Filter Real MeasureTheory
+open scoped ContDiff Topology Filter
+
+/-- The derivative at the removable singularity. The integral ignores
+the value assigned by Lean to the quotient at this single point. -/
+theorem polylog_hasDerivAt_zero (n : ℕ) : HasDerivAt (polylog (n+1)) 1 0 := by
+  induction n with
+  | zero =>
+    rw [zero_add, show polylog 1 = (fun t => -Real.log (1-t)) from by funext t; rw [polylog]]
+    simpa using (((hasDerivAt_id' (0 : ℝ)).const_sub 1).log (by norm_num)).fun_neg
+  | succ n ih =>
+    have hc : ContinuousOn (polylog (n+1)) (Iio 1) :=
+      fun _ ht => (polylog_differentiable n ht).continuousAt.continuousWithinAt
+    have h0 : ∀ᵐ (t : ℝ), t ≠ 0 := by rw [ae_iff]; simp
+    rw [show polylog (n+1+1) = (fun x => ∫ t in (0:ℝ)..x, polylog (n+1) t / t) from
+      by funext x; rw [polylog]]
+    refine intervalIntegral.integral_hasDerivAt_of_tendsto_ae_right
+      (by simp) ⟨Iio 1, Iio_mem_nhds zero_lt_one, ?_⟩ ?_
+    · exact ((hc.aestronglyMeasurable measurableSet_Iio).aemeasurable.div
+        measurable_id.aemeasurable).aestronglyMeasurable
+    · have hlim := ih.tendsto_slope
+      rw [show slope (polylog (n+1)) 0 = (fun t => polylog (n+1) t / t) from
+        by funext t; simp [slope_def_field, polylog_zero]] at hlim
+      have hle : ae (volume : Measure ℝ) ≤ 𝓟 ({0}ᶜ : Set ℝ) := le_principal_iff.mpr h0
+      exact hlim.mono_left (inf_le_inf_left _ hle)
+
+/-- The derivative of the normalization at 1 uses the preceding extension. -/
+theorem yTerm_hasDerivAt_one : HasDerivAt yTerm (-1) 1 := by
+  have h := (show HasDerivAt (polylog 2) 1 (1-1) by
+    rw [sub_self]; exact polylog_hasDerivAt_zero 1).comp 1 ((hasDerivAt_id' (1:ℝ)).const_sub 1)
+  refine (h.fun_add (((Real.hasDerivAt_log one_ne_zero).fun_pow 2).div_const 2)).congr_deriv ?_
+  norm_num
 
 /-- The sign on the entire negative ray, without a power series radius restriction. -/
 theorem polylog_neg (n : ℕ) {x : ℝ} (hx : x < 0) : polylog (n+1) x < 0 := by
