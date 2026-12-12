@@ -1,0 +1,36 @@
+The local adaptation is ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Commute.lean.
+Lean 4.37.0-rc1, Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8.
+
+PaperLib, The Formal Papers Authors, Apache-2.0.
+Repository https://github.com/google-deepmind/formal-papers
+Commit 6fbdced1be1cb1154052f19f5ca64052e32dc819
+Source PaperLib/Analysis/Calculus/HigherPartialDeriv.lean
+SHA-256 dfd835282243228f162a902c778ed859d27da4f4c365c96cb043fa3a736c606e
+License ../moment/LICENSE (identical to LICENSE at this commit)
+SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+Tau Ceti, The Tau Ceti contributors, Apache-2.0.
+Repository https://github.com/TauCetiProject/TauCeti
+Commit d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Source TauCeti/Analysis/Calculus/SecondDerivative.lean
+SHA-256 029ce2dd077a3aa74e0ce0cf60963d1a648f8cae6b18fed7c44287c5756679c3
+License LICENSE
+SHA-256 b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1
+
+Both inputs use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+PaperLib pins Tau Ceti at the above commit. The local proof specializes
+ContDiffAt.iterDirectionalDeriv_perm to real negative coordinate directions
+on an open set and uses its smoothness throughout. It implements the
+adjacent swap from TauCeti.fderiv_fderiv_apply_comm by applying Mathlib
+evaluation directly. No external package beyond the locked Mathlib tree
+is required to check the adapted proof.
+
+HEAD cross-check on 2026-12-12 UTC.
+Tau Ceti e0c9948c9a026d0ec4127fb1b9869c43aac2c83c keeps the same
+fderiv_fderiv_apply_comm declaration and proof. It uses Lean 4.37.0-rc1
+with a different Mathlib, 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52.
+PaperLib HEAD matches the commit cited above. The OpenAI math candidate
+lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/FlowMixedPartials.lean
+at 231fff3d84657fd4e36282e32c099d048bbe6b68 uses global smoothness on
+a product and handles a pair of derivatives. The needed local argument
+works on positiveRegion for all finite lists. No OpenAI code was copied.
