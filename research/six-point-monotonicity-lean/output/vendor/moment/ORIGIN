@@ -1,0 +1,15 @@
+Google DeepMind, The Formal Papers Authors, Apache-2.0.
+Repository https://github.com/google-deepmind/formal-papers
+Commit 6fbdced1be1cb1154052f19f5ca64052e32dc819
+Source PaperLib/Analysis/SpecialFunctions/FermiDiracMoments.lean
+SHA-256 0cd8b2f923cef5c99e489cf3dbf85fb5eba7ab424790d1a31409db04c2f7dffa
+License LICENSE
+SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+Upstream uses Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+The localized port in ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/MomentFermi.lean
+uses Lean 4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8.
+The file header and declaration comments record the changes. The original
+source imports other PaperLib modules and TauCeti. The port uses only
+Mathlib, with a direct proof of the needed integrability from the nonzero
+value of the Bochner integral. It does not require a PaperLib checkout.

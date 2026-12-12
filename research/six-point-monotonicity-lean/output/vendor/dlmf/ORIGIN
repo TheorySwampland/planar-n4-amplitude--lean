@@ -1,0 +1,18 @@
+Source repository  https://github.com/bjbraams/lean-DLMF
+Revision           6f0bc49410a9759d879c784235b5f5af2c80f52a
+Source file        DLMF/Polylog/Dilog.lean, lines 125–158
+Original SHA-256   51c9a92dbf0d319a569d6c67a823a5d572bde340571a4c1055becb9e47125df7
+Declaration        DLMF.Polylog.Real.dilog_add_dilog_div_sub_one
+Original Lean      leanprover/lean4:v4.36.0
+Original Mathlib   fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+License            Apache-2.0, see LICENSE (copy of the upstream license)
+License SHA-256    cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+Copyright (c) 2026 Bastiaan J Braams. All rights reserved.
+
+The adapted proof is in ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/ScalarBase.lean,
+under the name polylog_two_add_div_sub_one. The target dilogarithm is the Atlas
+polylog 2. Its defining integrand and the upstream divided difference have different
+values at zero. The adaptation uses the local derivative off zero. At zero it uses
+differentiability and cancellation of the two equal derivatives. This avoids
+requiring the rest of the DLMF library or any unproved identification of branches.

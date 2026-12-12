@@ -1,0 +1,6 @@
+#!/bin/sh
+# Keep the Lean jobs for this unit in one queue on the shared host.
+set -eu
+cd "$(dirname "$0")/../output"
+export LEAN_NUM_THREADS=1
+exec uv run --no-project python ../work/check.py "$@"
