@@ -1,17 +1,25 @@
 # 六点 MHV 振幅的有限圈完全单调性
 
-## 任务
+## 任务与结果
 
-按 [Atlas #38](input/atlas.md) 与 [版本和来源](input/README.md)，用 Lean 证明 [OneLoop](input/OneLoop.lean) 和 [TwoLoop](input/TwoLoop.lean) 两条固定圈数命题。保留原来的正判别式区域、耦合常数、实分支、光滑性与包括零阶在内的全部混合偏导。全圈命题超出本单元的目标。
+[Atlas #38](input/atlas.md) 固定 BDS-like 归一化、实欧氏分支和正判别式区域。这里单独处理 Comparator `72201c4` 的两个固定圈数陈述。公共命名空间为 `ResearchAtlas.Atlas0038SixPointCompleteMonotonicity`。
 
-[一圈原稿](input/one-loop.md) 与 [二圈原稿](input/two-loop.md) 提供数学路线。接续时先读 [进度](work/STATE.md)，再进入 [Lean 工程](output/)。
+| 范围 | 入口 | 结论 |
+| --- | --- | --- |
+| 一圈基线 | [原声明](input/OneLoop.lean) · [解答](output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/OneLoop/Solution.lean) | `OneLoop.one_loop_complete_monotonicity`，系数为 $-Y/2$。任意两个不同坐标同时求导时为零 |
+| 二圈原题 | [原声明](input/TwoLoop.lean) · [解答](output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Solution.lean) | `TwoLoop.two_loop_complete_monotonicity`，完整类型为 `IsCompletelyMonotoneAtLoop 2 TwoLoop.coefficient`。另证 $E>\pi^4/72$ 和全部非零阶严格符号 |
+| 全圈 | [题面范围](input/atlas.md) | 本工程没有证明任意 $L$，也没有以高圈渐近式替代有限阶条件 |
 
-## 资源和权限
+[进度与核验状态](work/STATE.md) 逐阶段区分单模块编译、独立回放、公理审计和 Comparator。接手前的 211 行实多对数及符号工具、两条声明、三份定义、[原一圈稿](input/one-loop.md)和[旧二圈稿](input/two-loop.md)原样保留。原定名和出处见[原输入说明](input/README.md)。
 
-* 读取本仓、本地 Comparator 和 Lean 缓存。写入限于本单元，可联网检索论文、证明库及依赖。本地按成果提交，不推送。
-* 使用 elan，Lean 4.37.0-rc1 与相应的锁定 Mathlib。共享机器上令 `LEAN_NUM_THREADS=1`，复用缓存进行增量编译。
-* 查重后复用适用的库引理。给出主要定理的完整 Lean 类型、输入对照与实际公理依赖。数值证据、未证明的文献恒等式及 CAS 输出均不能充当原题证明。
+## 证明入口
 
-## 接续
+二圈从 [GSVV 系数原定义](output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Definition.lean) 出发。采用 [直接证明修订稿](input/direct/two-loop.md) 的路线，借助角点通量和固定根比的轨线确定六边形恒等式及其常数。无需假设和另一种表示相等。
 
-`output/` 存放可构建的独立工程，`input/` 存放目标与原稿，`work/` 记录证明状态。尚未通过编译的方案及探索程序放在 `draft/`，不纳入交付工程。保持工程与本单元外的其他研究任务隔离。
+* [中文公式对照](work/proof.md) · [English proof map](work/proof.en.md) · [修订说明](input/direct/README.md)
+* [上游复用与适用条件](work/upstream.md) · [第三方依赖和许可](output/vendor/dependency/manifest.json)
+* [独立工程](output/README.md) · [核验说明](work/verification/README.md) · [Lean 类型与公理检查](work/verification/Audit.lean)
+
+## 续接
+
+写入限本单元。工程用 elan、Lean 4.37.0-rc1 与锁定 Mathlib。共享机器用 Lake overrides、`LEAN_NUM_THREADS=1` 及协调端指定的 `proof.lock`，逐模块核验。数值佐证与尚未编译的实验留在 `draft/`。每批只提交本单元成果，保留私有同步机制，不推送。

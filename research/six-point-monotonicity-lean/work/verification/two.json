@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Challenge",
+  "solution_module": "ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Solution",
+  "theorem_names": ["ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
