@@ -52,7 +52,7 @@ $$
 For $ab\le t\le a$ we have
 
 $$
-(1-uab)[tL(uab)-\ell]
+(1-uab)\,[tL(uab)-\ell]
 =-t\log a-t\log b-[1-t+u(t-ab)]\ell.
 $$
 

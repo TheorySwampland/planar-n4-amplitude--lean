@@ -49,7 +49,7 @@ L(u)\frac{(v,-w)}{D},\qquad L(u)\frac{(x,y)}{D^2}.
 $$
 这两个场在开正方形上的散度为零。[FluxBound](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxBound.lean) 和 [FluxTrace](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxTrace.lean) 给出减法后各边的可积支配与极限。[Rectangle](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Rectangle.lean) 在 $[\varepsilon,1-\varepsilon]^2$ 用矩形散度定理，只对合并后的体积分取极限。第一组上边和右边的极限相消，第二组两边均为零。两条下端边合计分别为 $L(u)\log(v/w)$ 和 $L(u)/(vw)$。当 $v=w$ 时也无需取商的极限。
 
-**严格性。** [KernelSlope](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/KernelSlope.lean) 记 $S_n(s)=(-1)^n L^{(n)}(s)$，$L(s)=\operatorname{dslope}(\log,1)(s)$。在 $0<s<1$ 上有
+**严格性。** [任意阶导数证明](derivative.md)列出两种核的全部带符号偏导和支配界。 [KernelSlope](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/KernelSlope.lean) 记 $S_n(s)=(-1)^n L^{(n)}(s)$，$L(s)=\operatorname{dslope}(\log,1)(s)$。在 $0<s<1$ 上有
 $$
 (1-s)S_{n+1}(s)+(n+1)S_n(s)=n!/s^{n+1}.
 $$

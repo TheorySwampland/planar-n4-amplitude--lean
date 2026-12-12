@@ -51,7 +51,7 @@ $$
 
 Each has zero divergence in the open square. [FluxBound](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxBound.lean) bounds the residual traces by integrable functions, and [FluxTrace](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxTrace.lean) computes the limits. [Rectangle](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Rectangle.lean) first applies the divergence theorem on $[\varepsilon,1-\varepsilon]^2$. Only the combined divergence needs to be integrable on the open square. At the top and right edges, the traces cancel for the first field and vanish for the second. At the two lower endpoints the total contributions are $L(u)\log(v/w)$ and $L(u)/(vw)$, respectively. The proof includes $v=w$.
 
-**Strictness.** Put $S_n(s)=(-1)^n L^{(n)}(s)$, with $L=\operatorname{dslope}(\log,1)$. [KernelSlope](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/KernelSlope.lean) proves on $0<s<1$ that
+**Strictness.** The [real-variable argument](derivative.en.md) gives the derivatives and bounds for both kernels. Put $S_n(s)=(-1)^n L^{(n)}(s)$, with $L=\operatorname{dslope}(\log,1)$. [KernelSlope](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/KernelSlope.lean) proves on $0<s<1$ that
 
 $$
 (1-s)S_{n+1}(s)+(n+1)S_n(s)=n!/s^{n+1}.
