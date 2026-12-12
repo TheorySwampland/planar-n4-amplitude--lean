@@ -49,6 +49,32 @@ def order():
     return modules
 
 
+def serial_targets(modules):
+    """Group a chain of prerequisites behind one target, never sibling targets.
+
+    The submitted modules are topologically ordered. At each step all new
+    local modules of the chosen target form a total order by import, so only
+    one new local module at a time can be elaborated.
+    """
+    closure = {}
+    for mod in modules:
+        source = src / Path(*mod.split(".")).with_suffix(".lean")
+        imports = re.findall(r"^(?:public )?import (ResearchAtlas\.[\w.]+)", source.read_text(), re.M)
+        closure[mod] = set.union({mod}, *(closure[dep] for dep in imports))
+    built = set()
+    while len(built) < len(modules):
+        choices = []
+        for mod in modules:
+            new = closure[mod] - built
+            if not new:
+                continue
+            if all(x in closure[y] or y in closure[x] for x in new for y in new):
+                choices.append((len(new), sum(mod in d for d in closure.values()), mod))
+        _, _, top = max(choices)
+        yield top
+        built.update(closure[top])
+
+
 def copy_overrides(file, project):
     manifest = json.loads((project / "lake-manifest.json").read_text())
     pins = {p["name"]: p["rev"] for p in manifest["packages"]}
@@ -80,7 +106,8 @@ def prepare(opts, project):
 
 def run(opts, project, cmd, name):
     # One command per lock acquisition, including dependency resolution and kernel checks.
-    pre = ["/usr/bin/lockf", "-k", str(opts.lock.resolve())] if opts.lock else []
+    pre = (["/usr/bin/lockf", "-k", str(opts.lock.resolve()), "/usr/bin/nice", "-n", "12"]
+           if opts.lock else [])
     prefix = [*pre, "/usr/bin/env", "LEAN_NUM_THREADS=1"]
     print(f"{time.strftime('%FT%TZ', time.gmtime())}  {' '.join(cmd)}", flush=True)
     log = project.parent / "record" / name
@@ -110,6 +137,10 @@ def compare(opts, project, case):
                 "compare_statements", "check_axioms"]:
         if report[key]["judgement"] != "success":
             raise SystemExit(f"Unexpected step {key}")
+    if report["kernel_reports"]["Lean default"]["judgement"] != "success":
+        raise SystemExit(f"Default kernel check failed for {case}")
+    if report["config"]["theorem_names"] != json.loads(config.read_text())["theorem_names"]:
+        raise SystemExit(f"Unexpected target for {case}")
     print(f"{case} accepted, sandboxed={data['sandboxed']}", flush=True)
 
 
@@ -121,6 +152,8 @@ def main():
     parser.add_argument("--no-sandbox", action="store_true",
                         help="for trusted local code on systems without Linux bubblewrap")
     parser.add_argument("--resume", action="store_true", help="continue in the same build tree")
+    parser.add_argument("--chains", action="store_true",
+                        help="combine linearly ordered prerequisites in a single Lake target")
     parser.add_argument("--stage", choices=["all", "prepare", "build", "audit", *loops], default="all")
     opts = parser.parse_args()
     project = opts.directory.resolve() / "project"
@@ -139,7 +172,7 @@ def main():
             raise SystemExit(f"Project file mismatch for {f}")
     if opts.stage in ["all", "build"]:
         run(opts, project, ["lake", "env", "lean", "--version"], "version.log")
-        for mod in modules:
+        for mod in (serial_targets(modules) if opts.chains else modules):
             run(opts, project, ["lake", "build", "+" + mod], mod + ".log")
         run(opts, project, ["lake", "build"], "build.log")
         print(f"Built {len(modules)} local modules", flush=True)

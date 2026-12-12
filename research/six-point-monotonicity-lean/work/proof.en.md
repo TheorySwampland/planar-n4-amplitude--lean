@@ -43,7 +43,7 @@ In the table, source lines refer to revision `8ccffb30` of the [direct manuscrip
 
 ## Implementation detail
 
-**Corner flux.** Write $x=1-a$, $y=1-b$ and $D=wx+vy$. [FluxField](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxField.lean) subtracts the following fields from the two vector fields of the manuscript, respectively.
+**Corner flux.** The [rectangular proof](flux.en.md) details the bounds and trace integrals. Write $x=1-a$, $y=1-b$ and $D=wx+vy$. [FluxField](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxField.lean) subtracts the following fields from the two vector fields of the manuscript, respectively.
 
 $$
 L(u)\frac{(v,-w)}{D},\qquad L(u)\frac{(x,y)}{D^2}.

@@ -17,9 +17,12 @@
 二圈从 [GSVV 系数原定义](output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Definition.lean) 出发。采用 [直接证明修订稿](input/direct/two-loop.md) 的路线，借助角点通量和固定根比的轨线确定六边形恒等式及其常数。无需假设和另一种表示相等。
 
 * [中文公式对照](work/proof.md) · [English proof map](work/proof.en.md) · [修订说明](input/direct/README.md)
+* [角点矩形证明](work/flux.md) · [A rectangular proof of the corner flux](work/flux.en.md) · [源码校准](work/calibration.md)
 * [上游复用与适用条件](work/upstream.md) · [第三方依赖和许可](output/vendor/dependency/manifest.json)
 * [独立工程](output/README.md) · [核验说明](work/verification/README.md) · [Lean 类型与公理检查](work/verification/Audit.lean)
 
 ## 续接
 
-写入限本单元。工程用 elan、Lean 4.37.0-rc1 与锁定 Mathlib。共享机器用 Lake overrides、`LEAN_NUM_THREADS=1` 及协调端指定的 `proof.lock`，逐模块核验。数值佐证与尚未编译的实验留在 `draft/`。每批只提交本单元成果，保留私有同步机制，不推送。
+写入限本单元。工程用 elan、Lean 4.37.0-rc1 与锁定 Mathlib。共享机器复用 Lake overrides。当前按协调端指令暂停大批次和整套回放，必要的短编译或验收统一走 `ising.lock`、`nice -n 12` 和 `LEAN_NUM_THREADS=1`，详见[核验说明](work/verification/README.md)。数值佐证与尚未编译的实验留在 `draft/`。每批只提交本单元成果，保留私有同步机制，不推送。
+
+[解析性补稿](draft/analytic.md)是尚未核验的独立加强。它与草稿目录中的前端探针均不参与两条主定理。

@@ -43,7 +43,7 @@ $$
 
 ## 三个实现细节
 
-**角点。** [FluxField](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxField.lean) 令 $x=1-a$、$y=1-b$、$D=wx+vy$。从两次散度的向量场分别减去
+**角点。** [可直接用于稿件的矩形证明](flux.md)给出完整估计与迹积分。 [FluxField](../output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/FluxField.lean) 令 $x=1-a$、$y=1-b$、$D=wx+vy$。从两次散度的向量场分别减去
 $$
 L(u)\frac{(v,-w)}{D},\qquad L(u)\frac{(x,y)}{D^2}.
 $$

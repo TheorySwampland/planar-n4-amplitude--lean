@@ -12,23 +12,24 @@
 uv run --no-project python work/verification/replay.py draft/.lake/fresh
 ```
 
-在本机共享资源的 macOS 环境，使用现有 `output/.lake/package-overrides.json` 中的绝对路径和下列命令。脚本逐一检查路径依赖的 Git 版本，核对受 Git 管理的内容。每次调用 Lean 或 Lake 时单独获取并释放约定的资源锁，禁止再给外层叠加同一把锁。换用新的回放目录可完整重做。
+共享机目前暂停大批次和整套回放。本次只对二圈原声明运行一次默认内核的 Comparator。复核时可先检查 [原始输出](audit.log) 和 [本单元进度](../STATE.md)。在隔离项目中，三个定义仍是原来的文件，比较方的 `TwoLoop/Challenge.lean` 是 `input/TwoLoop.lean` 的原样副本。下面记录本次单项验收的命令，`UNIT` 是单元根目录。
 
 ```sh
-uv run --no-project python work/verification/replay.py draft/.lake/fresh \
-    --overrides output/.lake/package-overrides.json \
-    --lock /Users/Reiko/Project/Research/research-discussion/zoo/resource/proof.lock \
-    --no-sandbox
+/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock \
+    /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 \
+    lake comparator --config "$UNIT/work/verification/two.json" --json --inadvisably-no-sandbox
 ```
 
 macOS 上未使用 Linux 的 bubblewrap。`--no-sandbox` 对应 `lake comparator --inadvisably-no-sandbox`，用于本单元受信任的本机源码。比较结果的环境前提包括工具链、共享依赖及其缓存可信。新目录不含旧的本地研究模块编译物。未要求外部二次内核或 `--paranoid`。
 
-## 执行顺序
+另机完整回放时，为减少重复解析依赖的时间，可追加 `--chains`。这时每次只向 Lake 指定一个目标，且该目标在本地尚未构建的依赖必须按导入形成一条链，不能同时包含两个互相独立的待建模块。默认模式按单个模块排队，两种方式最后都执行一次默认构建。
+
+## 完整回放的执行顺序
 
 1. [回放脚本](replay.py)校验固定输入、工具链、清单以及继承的两份工具文件，列出所有本地模块的导入关系。这里只作源码检查，证明的最终依据是内核核验。
 2. 在新目录的 `project/` 复制 Lean 源码、工具链和 Lake 配置。按依赖顺序、每次单模块构建，最后执行 `lake build`。共享机器的 `LEAN_NUM_THREADS` 固定为 1。
 3. [Audit.lean](Audit.lean) 只导入两份解答，明确给出两条目标类型和展开后的二圈量词，并对主要引理及实际复用的上游定理执行 `#print axioms`。
 4. 分别将 `input/OneLoop.lean` 与 `input/TwoLoop.lean` 原样放入隔离副本相应的 `Challenge.lean`。对两个配置逐一运行工具链自带的 `lake comparator`。解答没有导入这些模块。脚本没有使用外部提供的导出文件。
-5. 回放目录的 `record/` 保存每个构建日志、类型与公理输出和 Comparator 的 JSON 报告。检查 `judgement`、比较陈述、允许公理及内核报告。若需续接，对同一目录加 `--resume --stage <build|audit|one|two>`，仍沿用相应的锁和沙箱参数。
+5. 回放目录的 `record/` 保存每个构建日志、类型与公理输出和 Comparator 的 JSON 报告。检查 `judgement`、比较陈述、允许公理、定理名及内核报告。若需续接，对同一目录加 `--resume --stage <build|audit|one|two>`，仍沿用相应的锁和沙箱参数。
 
-单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。共享机器上实际命令前缀为 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/proof.lock /usr/bin/env LEAN_NUM_THREADS=1`。完整重现优先使用上面的回放脚本。
+单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。共享机器上实际命令前缀为 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。在回放脚本中，传入 `--lock <锁文件>` 会自动附加同一优先级和线程设置，切勿在脚本外重复加锁。依赖缓存可在初次准备时用 `--overrides <绝对路径覆盖清单>` 指定。

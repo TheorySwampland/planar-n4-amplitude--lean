@@ -1,0 +1,156 @@
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity :
+  IsCompletelyMonotoneAtLoop 1 OneLoop.coefficient
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity :
+  IsCompletelyMonotoneAtLoop 2 TwoLoop.coefficient
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gt {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  Real.pi ^ 4 / 72 < TwoLoop.coefficient (u, v, w)
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.strict_mixed (i j k : ℕ) (hn : 0 < i + j + k)
+  (p : ℝ × ℝ × ℝ) (hp : p ∈ positiveRegion) : 0 < (-1) ^ (i + j + k) * mixedPartial i j k TwoLoop.coefficient p
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.strict_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.polylog_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.yTerm_hasDerivAt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_two_add_div_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Reg.root_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Reg.j_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.mass_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.mass_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.major_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.phi_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.jetTerm_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.jet_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.extra_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.jet_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.extra_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.integral_divergence_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.densityA_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.densityB_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.fluxA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.fluxB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.cross_flux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Fermi.first_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.fullMoment_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.moment_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.phi_identification_of_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.phi_identification {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  2 * TwoLoop.rho u v w * TwoLoop.phi u v w =
+    TwoLoop.fullMoment (TwoLoop.chi u v w) - TwoLoop.moment (TwoLoop.mu u v w) (TwoLoop.chi u v w) -
+        TwoLoop.moment (TwoLoop.mu v w u) (TwoLoop.chi u v w) -
+      TwoLoop.moment (TwoLoop.mu w u v) (TwoLoop.chi u v w)
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.phi_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gradient {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  HasDerivAt (fun x => TwoLoop.coefficient (x, v, w))
+    (-(TwoLoop.scalarTerm u v w + (1 + (1 - v - w) / u) * TwoLoop.phi u v w) / 4) u
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.signed_scalarTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.step_vu {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  TwoLoop.step TwoLoop.Axis.v (TwoLoop.step TwoLoop.Axis.u TwoLoop.coefficient) (u, v, w) =
+    (TwoLoop.jet 1 0 0 u v w + TwoLoop.jet 0 1 0 u v w +
+        w / (u * v) * (TwoLoop.extra 0 0 0 w u v + (1 - w) * TwoLoop.jet 1 0 0 w u v)) /
+      4
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.step_vu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.step_wvu {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  TwoLoop.step TwoLoop.Axis.w (TwoLoop.step TwoLoop.Axis.v (TwoLoop.step TwoLoop.Axis.u TwoLoop.coefficient))
+      (u, v, w) =
+    (TwoLoop.jet 1 1 0 u v w + TwoLoop.jet 1 0 1 u v w + TwoLoop.jet 0 1 1 u v w) / 4
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.step_wvu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.steps_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.steps_axisWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.strict_mixed_of_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Real.cosh_arcosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real.hasDerivAt_arcosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MeasureTheory.tendsto_integral_filter_of_dominated_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'hasFDerivAt_integral_of_dominated_of_fderiv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hasSum_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContDiffAt.isSymmSndFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
