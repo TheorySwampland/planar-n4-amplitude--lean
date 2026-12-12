@@ -1,14 +1,39 @@
 # 核验入口
 
+## 验收结论
+
+2026-12-12 04:08:08 UTC，默认 Comparator 对 **二圈原题** 给出 `accepted`，进程退出码为 0。所验解答源码来自 `64544727dc22dbb39bee0905a28f69e04e2a22bc`，题面来自 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`。配置只含一个定理 `ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity`。依赖解析、双方构建和导出、陈述比较、公理检查及 `Lean default` 内核检查全部成功。macOS 本次为 `sandboxed=false`，未调用外部内核。
+
+* [报告摘要](two.summary.json)列出原题和解答版本、配置、各步判定、排队及完成时间。[原始报告](two.report.json.gz)按字节解压后为 37,259,612 字节，SHA-256 为 `28c68faf4f7539fa01344843c47cb1600c0eb637aa8190f4db2b0fe728258d07`。原报告包括 Lake 重复输出的模块系统迁移建议。题面占位仅出现在比较端。
+* [版本输出](version.log)记录 Lean 4.37.0-rc1 的提交与平台。另见[固定输入](input.sha256)和[依赖清单](../../output/vendor/dependency/manifest.json)。
+* 在单元根目录可离线运行以下命令。[证据核对脚本](evidence.py)只检查归档、源码及日志的一致性，不启动 Lean，也不替代内核回放。
+
+```sh
+uv run --no-project python work/verification/evidence.py
+gzip -dc work/verification/two.report.json.gz | shasum -a 256
+```
+
 ## 原始输入
 
 [输入摘要](input.sha256)的路径相对 `output/`。题面来自 [research-atlas-comparator 的固定提交](https://github.com/ACACIA0047/research-atlas-comparator/tree/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity)。[一圈配置](one.json)和[二圈配置](two.json)分别列出完整目标名、独立的比较模块和允许的三项公理。`definition_names` 为空。工程使用自带的公开 Mathlib 依赖锁，省去 Comparator 仓中本题未引用的私有 `constructive_qft_comparator` 包。
 
 ## 构建证据
 
-[模块表](module.tsv)列出交付工程 48 个 Lean 模块的物理行数、最终源文件 SHA-256、新增文件最近一次增量编译成功的 UTC 时间，以及调整排队策略前是否在新目录中重新生成了本地编译物。两个字段各自独立。时间列的 `-` 对应原有的三份定义和两份共用工具。最后一列记录当时已完成的 37 份，余下 11 份的后续验收以 Comparator 的构建结果为准。表中不含题面占位文件和草稿。
+[模块表](module.tsv)列出交付工程 48 个 Lean 模块的物理行数、最终源文件 SHA-256、新增文件最近一次增量编译成功的 UTC 时间，以及调整排队策略前是否在新目录中重新生成了本地编译物。时间列的 `-` 对应原有的三份定义和两份共用工具。表中不含题面占位文件和草稿。
 
-[审计原始输出](audit.log)来自直接导入两份已编译解答后的 [Audit.lean](Audit.lean)。其中有两条完整名称和类型、两条严格加强的类型、式 (5)–(8) 的 Lean 陈述和 47 项传递公理检查。脚本中的 `example` 另以展开的全部二圈量词进行类型匹配。公理列表逐行比对为 `propext`、`Classical.choice` 和 `Quot.sound`。
+隔离副本开始时没有本地研究模块的旧编译物。[前 37 项 Lake 构建日志](build.log.json.gz)以目标模块名为键，值为原日志全文，含 `OneLoop.Solution`。另外 11 项由此次 Comparator 在 `report.build_solution.output.proc.stdout` 中记录为 `Built`。两组模块互不重叠，共覆盖 48 项。共享依赖沿用核过版本的缓存。另机完整回放的最终 `lake build` 和一圈 Comparator 在本次机器上均未另行运行。
+
+## 独立类型与公理记录
+
+[运行摘录](run.log)保留两份解答编译成功及三次审计的本机原始日志行。各列为 UTC 完成时刻、耗时秒数、退出码和传给 `work/check` 的参数。三次审计在原工作工程中执行，均早于隔离副本的 Comparator。各次检查有重合，项数不相加。
+
+| 2026-12-12 UTC | 检查脚本与输出 | 范围 |
+| --- | --- | --- |
+| 03:05:16 | [ScalarAudit.lean](ScalarAudit.lean) · [scalar.log](scalar.log) | 一圈原题类型和传递公理，另有八项一元结论。未导入二圈解答 |
+| 03:08:52 | [Target.lean](Target.lean) · [target.log](target.log) | 最初的 `Audit.lean`，与 `6454472` 中该文件相同。第 1–10 行为一圈及二圈原题，第 11–20 行为 `coefficient_gt`、`strict_mixed` 的类型和传递公理 |
+| 03:10:53 | [Audit.lean](Audit.lean) · [audit.log](audit.log) | 扩展到 47 项，含上述两个原题、两条加强、主要中间引理和直接使用的 Mathlib 定理 |
+
+后两份脚本中的 `example` 另以展开的全部二圈量词进行类型匹配。三份日志的 `#print axioms` 逐项比对均为 `propext`、`Classical.choice` 和 `Quot.sound`。一圈和两条严格加强的凭据限于上述 Lean 编译、类型与传递公理记录。它们没有独立的 Comparator 判定。原题所需的光滑性已证明。解析性补稿未编译，全圈未证。
 
 ## 独立恢复
 

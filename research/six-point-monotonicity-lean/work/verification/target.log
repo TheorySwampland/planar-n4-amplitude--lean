@@ -1,0 +1,20 @@
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity :
+  IsCompletelyMonotoneAtLoop 1 OneLoop.coefficient
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity :
+  IsCompletelyMonotoneAtLoop 2 TwoLoop.coefficient
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gt {u v w : ℝ} (h : TwoLoop.Reg u v w) :
+  Real.pi ^ 4 / 72 < TwoLoop.coefficient (u, v, w)
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.strict_mixed (i j k : ℕ) (hn : 0 < i + j + k)
+  (p : ℝ × ℝ × ℝ) (hp : p ∈ positiveRegion) : 0 < (-1) ^ (i + j + k) * mixedPartial i j k TwoLoop.coefficient p
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.coefficient_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.strict_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,39 @@
+{
+  "proof_commit": "64544727dc22dbb39bee0905a28f69e04e2a22bc",
+  "statement_commit": "72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b",
+  "raw_report": "two.report.json.gz",
+  "uncompressed_sha256": "28c68faf4f7539fa01344843c47cb1600c0eb637aa8190f4db2b0fe728258d07",
+  "uncompressed_bytes": 37259612,
+  "comparison_target_source_sha256": "3641081f66e143c757f3bab18196a4b8516668eb2a9f4d152204bce04bf96997",
+  "queued_utc": "2026-12-12T03:52:05Z",
+  "finished_utc": "2026-12-12T04:08:08Z",
+  "exit_code": 0,
+  "version": "0.1.0",
+  "sandboxed": false,
+  "judgement": "accepted",
+  "config": {
+    "theorem_names": [
+      "ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity"
+    ],
+    "solution_module": "ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Solution",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "definition_names": [],
+    "challenge_module": "ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Challenge"
+  },
+  "step": {
+    "resolve_dependencies": "success",
+    "export_solution": "success",
+    "export_challenge": "success",
+    "compare_statements": "success",
+    "check_axioms": "success",
+    "build_solution": "success",
+    "build_challenge": "success"
+  },
+  "kernel": {
+    "Lean default": "success"
+  }
+}

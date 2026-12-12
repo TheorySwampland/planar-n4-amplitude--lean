@@ -10,6 +10,8 @@
 | 二圈原题 | [原声明](input/TwoLoop.lean) · [解答](output/ResearchAtlas/Atlas0038SixPointCompleteMonotonicity/TwoLoop/Solution.lean) | `TwoLoop.two_loop_complete_monotonicity`，完整类型为 `IsCompletelyMonotoneAtLoop 2 TwoLoop.coefficient`。另证 $E>\pi^4/72$ 和全部非零阶严格符号 |
 | 全圈 | [题面范围](input/atlas.md) | 本工程没有证明任意 $L$，也没有以高圈渐近式替代有限阶条件 |
 
+**二圈原题通过默认 Comparator**。[判定摘要](work/verification/two.summary.json)与[完整报告](work/verification/two.report.json.gz)对应证明 `6454472` 和题面 `72201c4`。本机 `sandboxed=false`，使用 Lean 默认内核。一圈与严格加强另有独立的[一圈记录](work/verification/scalar.log)、[主定理和加强记录](work/verification/target.log)及 [47 项传递公理审计](work/verification/audit.log)，均只用三项标准公理。它们未另跑 Comparator。
+
 [进度与核验状态](work/STATE.md) 逐阶段区分单模块编译、独立回放、公理审计和 Comparator。接手前的 211 行实多对数及符号工具、两条声明、三份定义、[原一圈稿](input/one-loop.md)和[旧二圈稿](input/two-loop.md)原样保留。原定名和出处见[原输入说明](input/README.md)。
 
 ## 证明入口

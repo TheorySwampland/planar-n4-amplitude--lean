@@ -1,0 +1,43 @@
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity :
+  IsCompletelyMonotoneAtLoop 1 OneLoop.coefficient
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.signed_scalarTerm (n : ℕ) {u : ℝ} (hu : 0 < u) (hu1 : u < 1)
+  (v w : ℝ) : 0 ≤ (-1) ^ n * iteratedDeriv n (fun x => TwoLoop.scalarTerm x v w) u
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.scalarTerm_contDiffAt {u : ℝ} (hu : 0 < u) (hu1 : u < 1)
+  (v w : ℝ) : ContDiffAt ℝ (↑⊤) (fun x => TwoLoop.scalarTerm x v w) u
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_hasDerivAt_zero (n : ℕ) :
+  HasDerivAt (polylog (n + 1)) 1 0
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.yTerm_hasDerivAt_one : HasDerivAt yTerm (-1) 1
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_two_add_div_sub_one {x : ℝ} (hx : x < 1) :
+  polylog 2 x + polylog 2 (x / (x - 1)) = -(Real.log (1 - x) ^ 2 / 2)
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.signed_dslope_endpoint {f : ℝ → ℝ} {x : ℝ} (n : ℕ)
+  (hx : x ∈ Set.Ioo 0 1) (hf : ∀ t ∈ Set.Ioo 0 1, ContDiffAt ℝ (↑⊤) f t) (hc : ContinuousAt f 1)
+  (hs : ∀ t ∈ Set.Ioo 0 1, 0 ≤ (-1) ^ n * iteratedDeriv (n + 1) f t) : 0 ≤ (-1) ^ n * iteratedDeriv n (dslope f 1) x
+ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_neg (n : ℕ) {x : ℝ} (hx : x < 0) :
+  polylog (n + 1) x < 0
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.yTerm_hasDerivAt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_two_add_div_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.yTerm_eq_neg_polylog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.polylog_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.signed_dslope_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.signed_scalarTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.scalarTerm_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.OneLoop.one_loop_complete_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
