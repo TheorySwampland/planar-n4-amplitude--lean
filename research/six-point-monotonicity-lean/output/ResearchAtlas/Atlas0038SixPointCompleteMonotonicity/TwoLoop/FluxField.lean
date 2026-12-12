@@ -6,7 +6,7 @@ import ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.Basic
 Write `x = 1-a`, `y = 1-b`. The linear part of `denom` at the upper corner is
 `corner = w*x + v*y`. Subtract the divergence-free fields
 `L(u) (v,-w)/corner` and `L(u) (x,y)/corner²` on the open square. The
-remaining fields admit integrable bounds along the sides. The subtracted
+remaining fields have integrable bounds along the sides. The subtracted
 terms at the two lower sides will give the corner fluxes in (3) and (8).
 -/
 
