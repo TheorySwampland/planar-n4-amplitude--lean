@@ -46,8 +46,7 @@ uv run --no-project python work/verification/replay.py draft/.lake/fresh
 共享机目前暂停大批次和整套回放。本次只对二圈原声明运行一次默认内核的 Comparator。复核时可先检查 [原始输出](audit.log) 和 [本单元进度](../STATE.md)。在隔离项目中，三个定义仍是原来的文件，比较方的 `TwoLoop/Challenge.lean` 是 `input/TwoLoop.lean` 的原样副本。下面记录本次单项验收的命令，`UNIT` 是单元根目录。
 
 ```sh
-/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock \
-    /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 \
+/usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 \
     lake comparator --config "$UNIT/work/verification/two.json" --json --inadvisably-no-sandbox
 ```
 
@@ -63,4 +62,4 @@ macOS 上未使用 Linux 的 bubblewrap。`--no-sandbox` 对应 `lake comparator
 4. 分别将 `input/OneLoop.lean` 与 `input/TwoLoop.lean` 原样放入隔离副本相应的 `Challenge.lean`。对两个配置逐一运行工具链自带的 `lake comparator`。解答没有导入这些模块。脚本没有使用外部提供的导出文件。
 5. 回放目录的 `record/` 保存每个构建日志、类型与公理输出和 Comparator 的 JSON 报告。检查 `judgement`、比较陈述、允许公理、定理名及内核报告。若需续接，对同一目录加 `--resume --stage <build|audit|one|two>`，仍沿用相应的锁和沙箱参数。
 
-单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。共享机器上实际命令前缀为 `/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。在回放脚本中，传入 `--lock <锁文件>` 会自动附加同一优先级和线程设置，切勿在脚本外重复加锁。依赖缓存可在初次准备时用 `--overrides <绝对路径覆盖清单>` 指定。
+单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。实际命令前缀为 `/usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。在回放脚本中，传入 `--lock <锁文件>` 会自动附加同一优先级和线程设置，切勿在脚本外重复加锁。依赖缓存可在初次准备时用 `--overrides <绝对路径覆盖清单>` 指定。
