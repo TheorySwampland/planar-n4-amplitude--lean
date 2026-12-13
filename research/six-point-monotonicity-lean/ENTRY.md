@@ -29,3 +29,7 @@
 写入限本单元。工程用 elan、Lean 4.37.0-rc1 与锁定 Mathlib。共享机器复用 Lake overrides。当前按协调端指令暂停大批次和整套回放，必要的短编译或验收统一走 `research-task/.state/lock/lean.lock`、`nice -n 12` 和 `LEAN_NUM_THREADS=1`，详见[核验说明](work/verification/README.md)。数值佐证与尚未编译的实验留在 `draft/`。每批只提交本单元成果，保留私有同步机制，不推送。
 
 [解析性补稿](draft/analytic.md)是尚未核验的独立加强。它与草稿目录中的前端探针均不参与两条主定理。
+
+## 旧路径
+
+`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。
