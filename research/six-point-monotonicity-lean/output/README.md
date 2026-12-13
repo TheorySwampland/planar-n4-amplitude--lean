@@ -28,7 +28,7 @@ With already pinned local dependencies, use a Lake `.lake/package-overrides.json
 
 ## Source and verification
 
-The [comparison summary](../work/verification/two.summary.json) and [original JSON report](../work/verification/two.report.json.gz) record `accepted` on 2026-12-12 UTC for the **two-loop challenge alone**, using proof `6454472` and statement `72201c4`. Statement comparison, the axiom check and the Lean default kernel succeeded. The run used trusted local dependencies on macOS with `sandboxed=false`. No external kernel was requested.
+The [comparison summary](../work/verification/two.summary.json) and [original JSON report](../work/verification/two.report.json.gz) record `accepted` on 2026-12-12 UTC for the **two-loop challenge alone**, using proof `7ce0022` and statement `72201c4`. Statement comparison, the axiom check and the Lean default kernel succeeded. The run used trusted local dependencies on macOS with `sandboxed=false`. No external kernel was requested.
 
 The [early one-loop check](../work/verification/scalar.log) predates the two-loop solution. A [separate direct Lean check](../work/verification/target.log) records the types and transitive axioms of both targets and the two strict inequalities. The [expanded audit](../work/verification/audit.log) covers 47 declarations. All recorded lists contain exactly `propext`, `Classical.choice` and `Quot.sound`. No separate Comparator verdict is claimed for one loop or the strict inequalities. From the unit root, `uv run --no-project python work/verification/evidence.py` checks the archived records against the supplied files without running Lean.
 

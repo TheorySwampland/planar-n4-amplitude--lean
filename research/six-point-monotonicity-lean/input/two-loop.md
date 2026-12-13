@@ -21,7 +21,7 @@ The amplitude coefficient is defined by the authoritative problem statement, wit
 * Dixon–Drummond–Henn, [arXiv:1104.2787v1](https://arxiv.org/abs/1104.2787v1), equations (7)–(8): the Feynman parameter representation of the scalar six-dimensional hexagon \(\Phi_6\), source labels `phi-feynman` and `phi-feynman2`.
 * Caron-Huot–Dixon–von Hippel–McLeod–Papathanasiou, [arXiv:1806.01361v2](https://arxiv.org/abs/1806.01361v2), section 4: the exact restrictions of \(\Omega^{(2)}\) to \((1,1,w)\) and \((1,v,1)\), source labels `On11w2` and `Om1v12`.
 
-The author TeX files are preserved in [source](../../six-point-complete-monotonicity/work/two-loop/source/README.md), with version-locked retrieval URLs and SHA-256 hashes.
+The author TeX files are preserved in [source](https://github.com/ACACIA0047/planar-n4-amplitude/blob/main/research/six-point-complete-monotonicity/work/two-loop/source/README.md), with version-locked retrieval URLs and SHA-256 hashes.
 
 The scalar hexagon in this note is \(\Phi_6=\widetilde\Phi_6/\sqrt\Delta\), with the normalization in the first and third sources. Its integral is smooth even across \(\Delta=0\). The double pentagon is symmetric in its first two arguments. All identities refer to real Euclidean branches.
 

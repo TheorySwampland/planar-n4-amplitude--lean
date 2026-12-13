@@ -1,6 +1,6 @@
 # One-loop result
 
-The normalization throughout is the authoritative [problem statement](../../six-point-complete-monotonicity/input/38-six-point-complete-monotonicity.md), with coupling $a=g_{\mathrm{YM}}^2N_c/(8\pi^2)$. This note gives a complete elementary proof at $L=1$, including all derivative orders. It is a baseline result already reported in [Henn–Raman, §4](../../six-point-complete-monotonicity/input/arxiv-2407.05755v3/source/main_v6.tex); the formulas below include the coupling conversion explicitly.
+The normalization throughout is the authoritative [problem statement](https://github.com/ACACIA0047/planar-n4-amplitude/blob/main/research/six-point-complete-monotonicity/input/38-six-point-complete-monotonicity.md), with coupling $a=g_{\mathrm{YM}}^2N_c/(8\pi^2)$. This note gives a complete elementary proof at $L=1$, including all derivative orders. It is a baseline result already reported in [Henn–Raman, §4](https://github.com/ACACIA0047/planar-n4-amplitude/blob/main/research/six-point-complete-monotonicity/input/arxiv-2407.05755v3/source/main_v6.tex); the formulas below include the coupling conversion explicitly.
 
 ## Formula
 

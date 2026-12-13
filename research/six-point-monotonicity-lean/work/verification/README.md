@@ -2,7 +2,7 @@
 
 ## 验收结论
 
-2026-12-12 04:08:08 UTC，默认 Comparator 对 **二圈原题** 给出 `accepted`，进程退出码为 0。所验解答源码来自 `64544727dc22dbb39bee0905a28f69e04e2a22bc`，题面来自 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`。配置只含一个定理 `ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity`。依赖解析、双方构建和导出、陈述比较、公理检查及 `Lean default` 内核检查全部成功。macOS 本次为 `sandboxed=false`，未调用外部内核。
+2026-12-12 04:08:08 UTC，默认 Comparator 对 **二圈原题** 给出 `accepted`，进程退出码为 0。所验解答源码来自 `7ce0022485e6a3066bba0a54909cc1587d180d0d`，题面来自 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`。配置只含一个定理 `ResearchAtlas.Atlas0038SixPointCompleteMonotonicity.TwoLoop.two_loop_complete_monotonicity`。依赖解析、双方构建和导出、陈述比较、公理检查及 `Lean default` 内核检查全部成功。macOS 本次为 `sandboxed=false`，未调用外部内核。
 
 * [报告摘要](two.summary.json)列出原题和解答版本、配置、各步判定、排队及完成时间。[原始报告](two.report.json.gz)按字节解压后为 37,259,612 字节，SHA-256 为 `28c68faf4f7539fa01344843c47cb1600c0eb637aa8190f4db2b0fe728258d07`。原报告包括 Lake 重复输出的模块系统迁移建议。题面占位仅出现在比较端。
 * [版本输出](version.log)记录 Lean 4.37.0-rc1 的提交与平台。另见[固定输入](input.sha256)和[依赖清单](../../output/vendor/dependency/manifest.json)。
@@ -30,7 +30,7 @@ gzip -dc work/verification/two.report.json.gz | shasum -a 256
 | 2026-12-12 UTC | 检查脚本与输出 | 范围 |
 | --- | --- | --- |
 | 03:05:16 | [ScalarAudit.lean](ScalarAudit.lean) · [scalar.log](scalar.log) | 一圈原题类型和传递公理，另有八项一元结论。未导入二圈解答 |
-| 03:08:52 | [Target.lean](Target.lean) · [target.log](target.log) | 最初的 `Audit.lean`，与 `6454472` 中该文件相同。第 1–10 行为一圈及二圈原题，第 11–20 行为 `coefficient_gt`、`strict_mixed` 的类型和传递公理 |
+| 03:08:52 | [Target.lean](Target.lean) · [target.log](target.log) | 最初的 `Audit.lean`，与 `7ce0022` 中该文件相同。第 1–10 行为一圈及二圈原题，第 11–20 行为 `coefficient_gt`、`strict_mixed` 的类型和传递公理 |
 | 03:10:53 | [Audit.lean](Audit.lean) · [audit.log](audit.log) | 扩展到 47 项，含上述两个原题、两条加强、主要中间引理和直接使用的 Mathlib 定理 |
 
 后两份脚本中的 `example` 另以展开的全部二圈量词进行类型匹配。三份日志的 `#print axioms` 逐项比对均为 `propext`、`Classical.choice` 和 `Quot.sound`。一圈和两条严格加强的凭据限于上述 Lean 编译、类型与传递公理记录。它们没有独立的 Comparator 判定。原题所需的光滑性已证明。解析性补稿未编译，全圈未证。
