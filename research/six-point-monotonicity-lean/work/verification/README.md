@@ -60,6 +60,6 @@ macOS 上未使用 Linux 的 bubblewrap。`--no-sandbox` 对应 `lake comparator
 2. 在新目录的 `project/` 复制 Lean 源码、工具链和 Lake 配置。按依赖顺序、每次单模块构建，最后执行 `lake build`。共享机器的 `LEAN_NUM_THREADS` 固定为 1。
 3. [Audit.lean](Audit.lean) 只导入两份解答，明确给出两条目标类型和展开后的二圈量词，并对主要引理及实际复用的上游定理执行 `#print axioms`。
 4. 分别将 `input/OneLoop.lean` 与 `input/TwoLoop.lean` 原样放入隔离副本相应的 `Challenge.lean`。对两个配置逐一运行工具链自带的 `lake comparator`。解答没有导入这些模块。脚本没有使用外部提供的导出文件。
-5. 回放目录的 `record/` 保存每个构建日志、类型与公理输出和 Comparator 的 JSON 报告。检查 `judgement`、比较陈述、允许公理、定理名及内核报告。若需续接，对同一目录加 `--resume --stage <build|audit|one|two>`，仍沿用相应的锁和沙箱参数。
+5. 回放目录的 `record/` 保存每个构建日志、类型与公理输出和 Comparator 的 JSON 报告。检查 `judgement`、比较陈述、允许公理、定理名及内核报告。若需续接，对同一目录加 `--resume --stage <build|audit|one|two>`，仍沿用相应的沙箱参数。
 
-单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。实际命令前缀为 `/usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。在回放脚本中，传入 `--lock <锁文件>` 会自动附加同一优先级和线程设置，切勿在脚本外重复加锁。依赖缓存可在初次准备时用 `--overrides <绝对路径覆盖清单>` 指定。
+单模块探索使用 `work/check TwoLoop/<模块名>`，它通过 Lake 选出的搜索路径增量生成本地 olean。实际命令前缀为 `/usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。依赖缓存可在初次准备时用 `--overrides <绝对路径覆盖清单>` 指定。
